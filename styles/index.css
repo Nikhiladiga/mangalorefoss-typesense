@@ -106,17 +106,19 @@ mark, .deck mark { background: var(--pink); color: #fff; padding: 0 4px; border-
 .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: currentColor; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
-/* Flow diagrams: a small outlined block travels each link, one after the other, turning as it goes. */
+/* Flow diagrams: each link is a row of chevrons marching toward the next step. The ends fade so no chevron is cut off. */
 .flow { display: flex; align-items: center; }
-.flow .link { position: relative; flex: 1; min-width: 34px; height: 2.5px; margin: 0 10px; background: var(--hard); }
-.flow .link::before { content: ''; position: absolute; right: -1px; top: -5px; border: 6px solid transparent; border-left: 8px solid var(--hard); border-right: 0; }
-.flow .link::after, .index .link::after { content: ''; position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin: -6px 0 0 -6px; border: 2px solid var(--hard); background: var(--accent); transform: scale(0); animation: travel 2.4s var(--ease) infinite; animation-delay: calc(var(--n, 0) * 0.6s); }
-@keyframes travel { 0% { left: 0; transform: scale(0); } 12% { transform: scale(1) rotate(0); } 72% { left: calc(100% - 10px); transform: scale(1) rotate(180deg); } 84%, 100% { left: calc(100% - 10px); transform: scale(0) rotate(180deg); } }
+.flow .link, .index .link { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.5 2.5L9.5 7L4.5 11.5' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  flex: 1; min-width: 42px; height: 14px; margin: 0 8px; background: var(--hard);
+  mask: var(--chev) 0 0 / 18px 14px repeat-x, linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+  mask-composite: intersect; animation: march 0.8s linear infinite; }
+@keyframes march { to { mask-position: 18px 0, 0 0; } }
 .flow.vertical { flex-direction: column; align-items: stretch; }
-.flow.vertical .link { width: 2.5px; height: 30px; min-width: 0; margin: 8px auto; flex: none; }
-.flow.vertical .link::before { right: auto; left: -4.75px; top: auto; bottom: -1px; border: 6px solid transparent; border-top: 8px solid var(--hard); border-bottom: 0; }
-.flow.vertical .link::after { left: 50%; top: 0; margin: 0 0 0 -6px; animation-name: travel-down; }
-@keyframes travel-down { 0% { top: 0; transform: scale(0); } 12% { transform: scale(1) rotate(0); } 72% { top: calc(100% - 10px); transform: scale(1) rotate(180deg); } 84%, 100% { top: calc(100% - 10px); transform: scale(0) rotate(180deg); } }
+.flow.vertical .link { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 4.5L7 9.5L11.5 4.5' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  width: 14px; height: var(--len, 42px); min-width: 0; margin: 4px auto; flex: none;
+  mask: var(--chev) 0 0 / 14px 14px repeat-y, linear-gradient(transparent, #000 20%, #000 80%, transparent);
+  mask-composite: intersect; animation-name: march-down; }
+@keyframes march-down { to { mask-position: 0 14px, 0 0; } }
 
 /* Gentle loops */
 .float { animation: rise 0.7s var(--ease) both, bob 5s ease-in-out infinite alternate; }

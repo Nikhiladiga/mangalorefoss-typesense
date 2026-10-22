@@ -264,7 +264,7 @@ eyebrow: Search engine mindset
 .index > div:not(.muted) { animation: rise 0.6s var(--pop) both; }
 .index b { width: 90px; color: var(--lime); }
 .index code { color: var(--paper); font-weight: 400; background: none; }
-.index .link { position: relative; flex: 1; height: 2.5px; margin: 0 16px; background: var(--hard); }
+.index .link { margin: 0 16px; }
 </style>
 
 ---
