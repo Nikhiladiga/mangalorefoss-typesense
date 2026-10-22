@@ -17,11 +17,15 @@ tone: blue
 eyebrow: MangaloreFOSS · Technical workshop
 footLeft: 'Presenter: Nikhil Adiga'
 footRight: Open source conference · Mangalore, India
+stars:
+  - { shape: sparkle, x: 846, y: 34, size: 66 }
+  - { shape: star, x: 590, y: 70, size: 34, spin: 30, reverse: true }
+  - { shape: burst, x: 860, y: 392, size: 48, spin: 40 }
 ---
 
 <div class="grid grid-cols-[1.7fr_1fr] gap-10 items-center flex-1">
   <div class="stagger">
-    <h1 class="hero">When a Search Box Becomes a Search Engine</h1>
+    <h1 class="hero">When a Search Box Becomes a <span class="block">Search Engine</span></h1>
     <p class="lede mt-6">Building full-text search from PostgreSQL to Typesense</p>
   </div>
   <div class="stagger">
@@ -39,7 +43,7 @@ eyebrow: The starting point
 
 <div class="grid grid-cols-2 gap-10 items-center flex-1">
   <div class="stagger">
-    <div class="search glow-pulse"><span class="icon" /><span class="muted">Search books…</span><span class="caret" /></div>
+    <div class="search lift"><span class="icon" /><span class="muted">Search books…</span><span class="caret" /></div>
     <p class="mt-7 text-[24px] leading-snug font-semibold text-[var(--fg)]">“Users should be able to search our books.”</p>
   </div>
   <div class="grid grid-cols-2 gap-3 stagger mono text-[13px]">
@@ -54,7 +58,7 @@ eyebrow: The starting point
 </div>
 
 <style>
-.field { display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: rgb(255 255 255 / 0.35); }
+.field { display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 8px; border: 2px solid var(--hard); background: var(--paper); box-shadow: var(--shadow-sm); color: var(--hard); }
 .field span { opacity: 0.6; }
 </style>
 
@@ -112,7 +116,7 @@ eyebrow: Under the query
 
 <style>
 .scale { display: grid; grid-template-columns: 1fr; margin-top: 12px; }
-.scale .bar { height: 6px; border-radius: 3px; background: var(--fg); animation-delay: 0.8s; }
+.scale .bar { height: 12px; border: 2px solid var(--hard); border-radius: 3px; background: var(--fg); animation-delay: 0.8s; }
 .scale.hot .bar { background: var(--pink-soft); }
 .scale b { margin-top: 6px; font: 600 20px/1 var(--mono); color: var(--fg); }
 .scale.hot b { color: var(--pink-soft); }
@@ -160,7 +164,7 @@ eyebrow: Product requirements
 
 # Then comes “just one more thing”
 
-<div class="grid grid-cols-4 gap-x-6 gap-y-3 mt-auto mb-auto stagger reqs">
+<div class="grid grid-cols-4 gap-x-4 gap-y-4 mt-auto mb-auto stagger reqs">
   <div><b>01</b>Search title</div>
   <div><b>02</b>Search author</div>
   <div><b>03</b>Search description</div>
@@ -176,12 +180,14 @@ eyebrow: Product requirements
 </div>
 
 <style>
-.reqs > div { display: flex; gap: 10px; align-items: baseline; padding: 14px 0 12px; border-bottom: 1px solid var(--line); font-size: 16px; color: var(--paper); }
-.reqs b { font: 600 12px/1 var(--mono); color: var(--pink-soft); }
+.reqs > div { display: flex; gap: 10px; align-items: baseline; padding: 14px 14px 13px; border: 2px solid var(--hard); border-radius: 8px; background: var(--paper); box-shadow: var(--shadow-sm); font-size: 15px; font-weight: 600; color: var(--hard); }
+.reqs b { font: 600 12px/1 var(--mono); color: var(--pink); }
 </style>
 
 ---
 eyebrow: The turning point
+stars:
+  - { shape: sparkle, x: 846, y: 40, size: 58 }
 ---
 
 <h1 class="hero">At some point, search becomes a subsystem</h1>
@@ -194,16 +200,16 @@ eyebrow: The turning point
   <div style="--s:4"><span>typo tolerance</span></div>
   <div style="--s:5"><span>autocomplete</span></div>
   <div style="--s:6"><span>facets</span></div>
-  <div style="--s:7" class="top glow-pulse"><span>search infrastructure</span></div>
+  <div style="--s:7" class="top lift"><span>search infrastructure</span></div>
 </div>
 
 <p class="lede mt-auto mb-4">A dedicated search engine starts to make sense here.</p>
 
 <style>
 .stairs { display: flex; align-items: flex-end; gap: 8px; height: 150px; margin-top: 18px; }
-.stairs > div { flex: 1; height: calc(26px + var(--s) * 17px); border-top: 4px solid var(--lime); background: linear-gradient(rgb(207 252 117 / 0.16), transparent); border-radius: 3px 3px 0 0; padding: 7px 6px 0; }
-.stairs span { font: 600 12px/1.25 var(--mono); color: var(--lime); }
-.stairs > .top { border-color: var(--pink); background: linear-gradient(rgb(217 3 104 / 0.45), transparent); }
+.stairs > div { flex: 1; height: calc(34px + var(--s) * 16px); border: 2.5px solid var(--hard); border-bottom: 0; background: var(--lime); border-radius: 6px 6px 0 0; padding: 6px 6px 0; }
+.stairs span { font: 600 12px/1.25 var(--mono); color: var(--hard); }
+.stairs > .top { background: var(--pink); }
 .stairs > .top span { color: var(--paper); }
 </style>
 
@@ -212,6 +218,9 @@ tone: lime
 eyebrow: A dedicated search engine
 footLeft: HTTP in · ranked JSON out
 footRight: typesense.org
+stars:
+  - { shape: burst, x: 790, y: 44, size: 84, spin: 36 }
+  - { shape: sparkle, x: 712, y: 52, size: 36, reverse: true }
 ---
 
 <h1 class="hero">Typesense</h1>
@@ -251,12 +260,11 @@ eyebrow: Search engine mindset
 </div>
 
 <style>
-.index > div { display: flex; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); font: 600 17px/1 var(--mono); }
-.index > div:not(.muted) { animation: rise 0.7s var(--ease) both; }
+.index > div { display: flex; align-items: center; padding: 13px 0; border-bottom: 2px solid var(--hard); font: 600 17px/1 var(--mono); }
+.index > div:not(.muted) { animation: rise 0.6s var(--pop) both; }
 .index b { width: 90px; color: var(--lime); }
 .index code { color: var(--paper); font-weight: 400; background: none; }
-.index .link { position: relative; flex: 1; height: 2px; margin: 0 16px; background: var(--line); }
-.index .link::after { content: ''; position: absolute; left: 0; top: -5px; width: 100%; height: 12px; background: radial-gradient(circle 5px at 6px 50%, var(--pink-soft) 90%, transparent) no-repeat; animation: travel 2.4s var(--ease) infinite; animation-delay: calc(var(--n) * 0.6s); opacity: 0; }
+.index .link { position: relative; flex: 1; height: 2.5px; margin: 0 16px; background: var(--hard); }
 </style>
 
 ---
@@ -264,6 +272,9 @@ tone: pink
 eyebrow: Live workshop
 footLeft: Keep this terminal open.
 footRight: Workshop half · 25–30 min
+stars:
+  - { shape: sparkle, x: 812, y: 44, size: 76 }
+  - { shape: star, x: 720, y: 128, size: 36, spin: 30, reverse: true }
 ---
 
 <h1 class="hero">Let’s build it</h1>
@@ -276,10 +287,10 @@ footRight: Workshop half · 25–30 min
 </div>
 
 <style>
-.step { display: grid; gap: 6px; padding: 18px 20px; border-radius: 16px; background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.25); }
-.step i { font: normal 600 12px/1 var(--mono); color: var(--lime); }
-.step b { font-size: 26px; color: var(--paper); }
-.step span { font: 13px/1 var(--mono); color: var(--paper); opacity: 0.8; }
+.step { display: grid; gap: 6px; padding: 18px 20px; border-radius: 12px; background: var(--paper); border: 2.5px solid var(--hard); box-shadow: var(--shadow); }
+.step i { justify-self: start; padding: 4px 6px 3px; border-radius: 4px; background: var(--lime); border: 1.5px solid var(--hard); font: normal 600 12px/1 var(--mono); color: var(--hard); }
+.step b { font-size: 26px; color: var(--hard); }
+.step span { font: 13px/1 var(--mono); color: var(--hard); opacity: 0.75; }
 </style>
 
 ---
@@ -310,7 +321,7 @@ docker run -d \
 </div>
 
 <style>
-.status { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 14px; background: var(--blue-deep); color: var(--lime); font-family: var(--mono); }
+.status { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 12px; border: 2.5px solid var(--hard); box-shadow: var(--shadow); background: var(--blue-deep); color: var(--lime); font-family: var(--mono); }
 .status b { display: block; font-size: 16px; }
 .status span { font-size: 13px; color: var(--paper); }
 </style>
@@ -419,10 +430,10 @@ eyebrow: The first result page
 </div>
 
 <style>
-.app { --fg: var(--blue); --line: rgb(53 63 215 / 0.3); padding: 18px; border-radius: 16px; background: var(--lime); color: var(--blue); box-shadow: 0 24px 60px -24px rgb(10 12 60 / 0.7); }
+.app { --fg: var(--blue); padding: 18px; border-radius: 14px; border: 2.5px solid var(--hard); background: var(--lime); color: var(--blue); box-shadow: 7px 7px 0 var(--hard); }
 .app .search { font-size: 16px; padding: 11px 14px; }
-.book { padding: 12px; border-radius: 12px; border: 1px solid var(--line); }
-.book .cover { display: grid; place-items: center; height: 74px; border-radius: 8px; background: var(--blue); color: var(--lime); font-weight: 700; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+.book { padding: 12px; border-radius: 10px; border: 2px solid var(--hard); background: var(--paper); box-shadow: var(--shadow-sm); }
+.book .cover { display: grid; place-items: center; height: 74px; border-radius: 6px; border: 2px solid var(--hard); background: var(--blue); color: var(--lime); font-weight: 700; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; }
 .book p { margin-top: 10px; font-weight: 700; font-size: 14px; line-height: 1.35; }
 .book span { display: block; margin-top: 6px; font-size: 11px; opacity: 0.75; }
 </style>
@@ -467,7 +478,7 @@ description:1</pre>
 <style>
 .weights > div { display: grid; grid-template-columns: 110px 1fr 24px; align-items: center; gap: 12px; padding: 12px 0; }
 .weights b { font: 600 13px/1 var(--mono); }
-.weights span { height: 16px; border-radius: 8px; background: var(--pink); animation-delay: 0.9s; }
+.weights span { height: 18px; border: 2px solid var(--hard); border-radius: 4px; background: var(--pink); box-shadow: var(--shadow-sm); animation-delay: 0.9s; }
 .weights i { font: normal 600 18px/1 var(--mono); text-align: right; }
 </style>
 
@@ -480,7 +491,7 @@ eyebrow: The user experience
 
 <div class="grid grid-cols-[1fr_2.6fr] gap-8 mt-6 flex-1 mb-4">
   <div class="stagger">
-    <div class="h-[4px] w-full bg-[var(--pink)] rounded" />
+    <div class="h-[10px] w-full bg-[var(--pink)] rounded border-2 border-[var(--hard)]" />
     <p class="mono text-[12px] font-semibold tracking-widest mt-4">BEFORE</p>
     <pre class="mono text-[17px] leading-[1.6] mt-2">SELECT *
 FROM books
@@ -506,7 +517,7 @@ ILIKE '%harry%';</pre>
 </div>
 
 <style>
-.ux { padding: 16px; border-radius: 16px; border: 1.5px solid var(--line); background: rgb(255 255 255 / 0.35); }
+.ux { padding: 16px; border-radius: 14px; border: 2.5px solid var(--hard); background: var(--paper); box-shadow: var(--shadow); }
 .ux .search { font-size: 15px; padding: 10px 14px; }
 .facets { display: grid; gap: 6px; align-content: start; font-size: 12px; padding-right: 12px; border-right: 1px solid var(--line); }
 .facets b { margin-top: 6px; font: 600 11px/1 var(--mono); letter-spacing: 0.1em; color: var(--blue); }
@@ -530,12 +541,12 @@ eyebrow: What we learned
   <div><i /><span>UI</span></div>
 </div>
 
-<p class="text-[30px] font-bold leading-tight mt-auto mb-6 text-[var(--paper)] max-w-[620px]">But I don’t want to repeat this <span class="accent">boilerplate</span> every time.</p>
+<p class="text-[30px] font-bold leading-tight mt-auto mb-6 text-[var(--paper)] max-w-[620px]">But I don’t want to repeat this <span class="block">boilerplate</span> every time.</p>
 
 <style>
 .track { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); }
-.track::before { content: ''; position: absolute; left: 7px; right: 7px; top: 7px; height: 2px; background: var(--lime); transform-origin: left; animation: grow-x 1.6s var(--ease) 0.3s both; }
-.track i { position: relative; display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--blue); border: 3px solid var(--lime); }
+.track::before { content: ''; position: absolute; left: 9px; right: 9px; top: 8px; height: 3px; background: var(--hard); transform-origin: left; animation: grow-x 1.6s var(--ease) 0.3s both; }
+.track i { position: relative; display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--lime); border: 2.5px solid var(--hard); box-shadow: 2px 2px 0 var(--hard); }
 .track span { display: block; margin-top: 12px; font: 600 13px/1.2 var(--mono); color: var(--lime); }
 </style>
 
@@ -565,7 +576,7 @@ footRight: CLI choices shown reflect the current release.
 </div>
 
 <style>
-.prompts p { padding: 10px 0; font: 14px/1.3 var(--mono); border-bottom: 1px solid var(--line); }
+.prompts p { padding: 10px 0; font: 14px/1.3 var(--mono); border-bottom: 2px solid var(--hard); }
 .prompts b { color: var(--pink); }
 .prompts em { font-style: normal; font-weight: 600; color: var(--blue); }
 .prompts .note { border: 0; margin-top: 10px; font-family: var(--sans); font-size: 15px; }
@@ -599,7 +610,7 @@ footRight: Official repository · actively maintained
 
 <style>
 .qr { justify-self: center; display: grid; justify-items: center; gap: 10px; margin: 0; }
-.qr img { width: 180px; height: 180px; padding: 12px; border-radius: 16px; background: #fff; }
+.qr img { width: 180px; height: 180px; padding: 12px; border-radius: 12px; border: 2.5px solid var(--hard); box-shadow: var(--shadow); background: #fff; }
 .qr figcaption { font: 12px/1.2 var(--mono); color: var(--lime); }
 </style>
 
@@ -622,8 +633,8 @@ footRight: No deep dive today.
 </div>
 
 <style>
-.beyond > div { padding-top: 14px; border-top: 4px solid var(--lime); font: 600 17px/1.3 var(--mono); color: var(--lime); }
-.beyond > .next { border-color: var(--pink-soft); color: var(--paper); }
+.beyond > div { padding: 14px 16px; border: 2.5px solid var(--hard); border-radius: 10px; background: var(--lime); box-shadow: var(--shadow); font: 600 17px/1.3 var(--mono); color: var(--hard); }
+.beyond > .next { background: var(--pink-soft); }
 </style>
 
 ---
@@ -631,6 +642,9 @@ tone: lime
 eyebrow: Your next move
 footLeft: Questions + live Q&A
 footRight: Nikhil Adiga · MangaloreFOSS
+stars:
+  - { shape: sparkle, x: 848, y: 36, size: 56 }
+  - { shape: star, x: 770, y: 62, size: 28, spin: 30, reverse: true }
 ---
 
 # Build something with search
@@ -643,12 +657,12 @@ footRight: Nikhil Adiga · MangaloreFOSS
 </div>
 
 <style>
-.moves figure { display: grid; justify-items: center; gap: 10px; margin: 0; padding: 16px 12px; border-top: 4px solid var(--pink); border-radius: 4px 4px 14px 14px; background: rgb(255 255 255 / 0.45); animation: rise 0.7s var(--ease) both, bob 5s ease-in-out infinite alternate; }
+.moves figure { display: grid; justify-items: center; gap: 10px; margin: 0; padding: 16px 12px; border: 2.5px solid var(--hard); border-top-width: 8px; border-top-color: var(--pink); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); animation: rise 0.6s var(--pop) both, bob 5s ease-in-out infinite alternate; }
 .moves figure:nth-child(1) { animation-delay: 0.3s, var(--d); }
 .moves figure:nth-child(2) { animation-delay: 0.4s, var(--d); }
 .moves figure:nth-child(3) { animation-delay: 0.5s, var(--d); }
 .moves figure:nth-child(4) { animation-delay: 0.6s, var(--d); }
 .moves b { font-size: 18px; color: var(--blue); }
-.moves img { width: 120px; height: 120px; padding: 8px; border-radius: 10px; background: #fff; }
+.moves img { width: 120px; height: 120px; padding: 8px; border-radius: 8px; border: 2px solid var(--hard); background: #fff; }
 .moves figcaption { font: 11px/1.2 var(--mono); color: var(--blue); text-align: center; }
 </style>

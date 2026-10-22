@@ -46,16 +46,14 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
     <defs>
       <path id="typo-wave" ref="wave" d="M -60 190 C 120 60 300 60 480 150 S 840 240 1020 110" />
       <clipPath id="typo-before"><rect x="-100" y="0" width="580" height="300" /></clipPath>
-      <linearGradient id="typo-glow"><stop offset="0" stop-color="#cffc75" stop-opacity="0" /><stop offset="1" stop-color="#cffc75" stop-opacity="0.22" /></linearGradient>
       <clipPath id="typo-after"><rect x="480" y="0" width="580" height="300" /></clipPath>
     </defs>
     <text ref="probe" class="probe">{{ typedUnit }}</text>
     <use href="#typo-wave" class="guide" />
     <text class="typed" clip-path="url(#typo-before)"><textPath href="#typo-wave" :startOffset="offset">{{ typed }}</textPath></text>
     <text class="fixed" clip-path="url(#typo-after)"><textPath href="#typo-wave" :startOffset="offset">{{ fixed }}</textPath></text>
-    <rect x="440" y="44" width="40" height="216" class="glow" />
     <line x1="480" y1="44" x2="480" y2="260" class="line" />
-    <foreignObject x="380" y="8" width="200" height="30">
+    <foreignObject x="380" y="4" width="200" height="38">
       <div class="chip">{{ label }}</div>
     </foreignObject>
   </svg>
@@ -65,10 +63,9 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
 .stream { display: block; width: calc(100% + 112px); margin: 0 -56px; overflow: visible; }
 .probe { visibility: hidden; }
 .probe, .typed, .fixed { font: 600 22px var(--mono); white-space: pre; }
-.guide { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 2 8; }
+.guide { fill: none; stroke: var(--hard); stroke-opacity: 0.5; stroke-width: 2; stroke-dasharray: 2 8; }
 .typed { fill: var(--paper); opacity: 0.55; }
 .fixed { fill: var(--lime); }
-.glow { fill: url(#typo-glow); }
-.line { stroke: var(--lime); stroke-width: 2; }
-.chip { width: max-content; margin: 0 auto; padding: 7px 12px; border-radius: 999px; background: var(--lime); color: var(--pink); font: 600 11px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.line { stroke: var(--hard); stroke-width: 3; }
+.chip { width: max-content; margin: 0 auto; padding: 7px 12px; border: 2px solid var(--hard); border-radius: 999px; box-shadow: var(--shadow-sm); background: var(--lime); color: var(--pink); font: 600 11px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
 </style>
