@@ -23,17 +23,27 @@ let frame = 0
 
 onMounted(async () => {
   await document.fonts.ready
-  const unit = probe.value!.getComputedTextLength()
-  // Cover the wave plus one unit, so shifting by one unit loops seamlessly.
-  const reps = Math.ceil(wave.value!.getTotalLength() / unit) + 1
-  typed.value = typedUnit.repeat(reps)
-  fixed.value = fixedUnit.repeat(reps)
-  offset.value = -unit / 2
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches)
-    return
-  const start = performance.now()
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let unit = 0
+  let start = 0
   const tick = (now: number) => {
-    offset.value = (((now - start) / 1000 * props.speed) % unit) - unit
+    // Slidev mounts upcoming slides hidden, where text measures 0: wait until this slide shows.
+    if (!unit) {
+      unit = probe.value!.getComputedTextLength()
+      if (unit) {
+        // Cover the wave plus one unit, so shifting by one unit loops seamlessly.
+        const reps = Math.ceil(wave.value!.getTotalLength() / unit) + 1
+        typed.value = typedUnit.repeat(reps)
+        fixed.value = fixedUnit.repeat(reps)
+        offset.value = -unit / 2
+        start = now
+        if (still)
+          return
+      }
+    }
+    else {
+      offset.value = (((now - start) / 1000 * props.speed) % unit) - unit
+    }
     frame = requestAnimationFrame(tick)
   }
   frame = requestAnimationFrame(tick)
