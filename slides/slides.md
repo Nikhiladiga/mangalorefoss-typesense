@@ -412,7 +412,8 @@ node import.mjs
 ---
 tone: lime
 eyebrow: 4 · Frontend
-footLeft: 'Every file, step by step: mangalorefoss-typesense.netlify.app/tutorial'
+footLeft: 'Step by step: mangalorefoss-typesense.netlify.app/tutorial'
+footRight: 'Code: github.com/Nikhiladiga/mangalorefoss-typesense'
 ---
 
 # Build the search app
@@ -745,10 +746,11 @@ stars:
 
 # Build something with search
 
-<div class="grid grid-cols-5 gap-5 my-auto stagger moves">
+<div class="grid grid-cols-6 gap-4 my-auto stagger moves">
   <figure style="--d:-4.8s"><b>Build</b><img src="/qr/tutorial.svg" alt="QR code: the workshop tutorial" /><figcaption>workshop tutorial</figcaption></figure>
+  <figure style="--d:-6s"><b>Clone</b><img src="/qr/github-repo.svg" alt="QR code: github.com/Nikhiladiga/mangalorefoss-typesense" /><figcaption>slides, code, demo</figcaption></figure>
   <figure style="--d:0s"><b>Learn</b><img src="/qr/docs.png" alt="QR code: typesense.org/docs" /><figcaption>typesense.org/docs</figcaption></figure>
-  <figure style="--d:-1.2s"><b>Scaffold</b><img src="/qr/create-typesense-app.png" alt="QR code: create-typesense-app" /><figcaption>create-typesense-app</figcaption></figure>
+  <figure style="--d:-1.2s"><b>Scaffold</b><img src="/qr/create-typesense-app.png" alt="QR code: create-typesense-app" /><figcaption>create-<br>typesense-app</figcaption></figure>
   <figure style="--d:-2.4s"><b>Explore</b><img src="/qr/code-samples-2.png" alt="QR code: typesense/code-samples" /><figcaption>typesense/<br>code-samples</figcaption></figure>
   <figure style="--d:-3.6s"><b>Contribute</b><img src="/qr/contributing.png" alt="QR code: CONTRIBUTING.md" /><figcaption>CONTRIBUTING.md</figcaption></figure>
 </div>
@@ -756,13 +758,14 @@ stars:
 <p class="mono text-[11px] mb-2">Movie data: Wikidata (CC0) · Plot text: Wikipedia contributors, CC BY-SA 4.0</p>
 
 <style>
-.moves figure { display: grid; justify-items: center; gap: 10px; margin: 0; padding: 16px 12px; border: 2.5px solid var(--hard); border-top-width: 8px; border-top-color: var(--pink); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); animation: rise 0.6s var(--pop) both, bob 5s ease-in-out infinite alternate; }
+.moves figure { display: grid; justify-items: center; gap: 10px; margin: 0; padding: 16px 10px; border: 2.5px solid var(--hard); border-top-width: 8px; border-top-color: var(--pink); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); animation: rise 0.6s var(--pop) both, bob 5s ease-in-out infinite alternate; }
 .moves figure:nth-child(1) { animation-delay: 0.3s, var(--d); }
 .moves figure:nth-child(2) { animation-delay: 0.4s, var(--d); }
 .moves figure:nth-child(3) { animation-delay: 0.5s, var(--d); }
 .moves figure:nth-child(4) { animation-delay: 0.6s, var(--d); }
 .moves figure:nth-child(5) { animation-delay: 0.7s, var(--d); }
+.moves figure:nth-child(6) { animation-delay: 0.8s, var(--d); }
 .moves b { font-size: 18px; color: var(--blue); }
-.moves img { width: 120px; height: 120px; padding: 8px; border-radius: 8px; border: 2px solid var(--hard); background: #fff; }
+.moves img { width: 104px; height: 104px; padding: 8px; border-radius: 8px; border: 2px solid var(--hard); background: #fff; }
 .moves figcaption { font: 10px/1.3 var(--mono); color: var(--blue); text-align: center; white-space: nowrap; }
 </style>
