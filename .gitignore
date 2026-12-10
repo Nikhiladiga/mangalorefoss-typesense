@@ -2,3 +2,14 @@ node_modules
 dist
 .check
 *.local
+.typesense-data
+data/.cache/
+data/build.log
+
+# Local Netlify folder
+.netlify
+.DS_Store
+.claude/settings.local.json
+
+# Files workshop/import.mjs downloads
+workshop/*.jsonl

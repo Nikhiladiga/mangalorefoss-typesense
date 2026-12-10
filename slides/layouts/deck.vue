@@ -6,7 +6,7 @@ defineProps<{
   eyebrow?: string
   footLeft?: string
   footRight?: string
-  stars?: Star[] // slide-canvas px; drawn behind the content
+  stars?: Star[] // slide-canvas px, drawn behind the content
 }>()
 
 // Alternating outer/inner radii around a 100×100 box.

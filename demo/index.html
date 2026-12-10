@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movie Search</title>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="top">
+        <h1>Which movie was that?</h1>
+        <div class="modes" role="radiogroup" aria-label="Search mode">
+          <button type="button" role="radio" data-mode="keyword"><kbd>1</kbd> Keyword</button>
+          <button type="button" role="radio" data-mode="semantic"><kbd>2</kbd> Semantic</button>
+          <button type="button" role="radio" data-mode="ask"><kbd>3</kbd> Ask</button>
+        </div>
+      </header>
+
+      <form id="form" class="search" role="search">
+        <label for="q" class="sr-only">Describe the movie</label>
+        <input id="q" type="search" autocomplete="off" placeholder="Describe the movie you remember…" />
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="examples" id="examples">
+        <button type="button">movie where salman khan is a wrestler</button>
+        <button type="button">villagers bet their taxes on a cricket match against the British</button>
+        <button type="button">father trains his daughters to become wrestlers</button>
+        <button type="button">alien lands in India and loses his remote</button>
+      </div>
+
+      <div class="meta" aria-live="polite">
+        <span id="status"></span>
+        <button type="button" id="new-chat" hidden>New conversation</button>
+      </div>
+
+      <section id="answer" class="answer" hidden aria-live="polite"></section>
+      <section id="results" class="results"></section>
+    </main>
+
+    <footer class="foot">
+      Movie data: Wikidata (CC0) · Plot text: Wikipedia contributors, CC BY-SA 4.0
+      <span class="keys"><kbd>/</kbd> search · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> mode · <kbd>d</kbd> debug</span>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

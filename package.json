@@ -1,24 +1,11 @@
 {
-  "name": "mangalorefoss-2.0",
+  "name": "mangalorefoss-typesense",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "slidev --open",
-    "build": "slidev build",
-    "export": "slidev export"
-  },
-  "devDependencies": {
-    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
-    "@fontsource/fira-code": "^5.3.0",
-    "@slidev/cli": "^53.0.0",
-    "playwright-chromium": "^1.64.1"
-  },
-  "pnpm": {
-    "overrides": {
-      "markdown-it": "^14.1.0"
-    },
-    "onlyBuiltDependencies": [
-      "playwright-chromium"
-    ]
+    "dev": "pnpm --filter slides dev",
+    "build": "pnpm --filter slides build && pnpm --filter tutorial build",
+    "export": "pnpm --filter slides export",
+    "demo": "pnpm --filter movie-search-demo dev"
   }
 }

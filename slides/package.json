@@ -1,0 +1,16 @@
+{
+  "name": "slides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build --out ../dist",
+    "export": "slidev export"
+  },
+  "devDependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@fontsource/fira-code": "^5.3.0",
+    "@slidev/cli": "^53.0.0",
+    "playwright-chromium": "^1.64.1"
+  }
+}

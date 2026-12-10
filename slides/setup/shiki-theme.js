@@ -1,5 +1,6 @@
 // Code colours in the deck palette. Code always sits on a deep-blue panel, so one theme serves every slide.
-const deck = {
+// Shared by setup/shiki.ts (the slides) and ../../tutorial/build.mjs (the /tutorial page).
+export default {
   name: 'deck',
   type: 'dark',
   colors: { 'editor.background': '#00000000', 'editor.foreground': '#CFFC75' },
@@ -13,5 +14,3 @@ const deck = {
     { scope: ['punctuation', 'meta.brace'], settings: { foreground: '#C3C8FA' } },
   ],
 }
-
-export default () => ({ themes: { dark: deck, light: deck } })

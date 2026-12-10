@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-// Queries flow along one wave; crossing the scan line swaps each typo for its fix.
+// Queries flow along one wave. Crossing the scan line swaps each typo for its fix.
 const props = withDefaults(defineProps<{
   pairs: [string, string][] // [typed, corrected]
   label?: string

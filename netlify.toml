@@ -1,0 +1,14 @@
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # playwright-chromium is only for local PNG/PDF export; skip the browser download on Netlify
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
+
+# Slidev is a single-page app: send every route (/8, /presenter, ...) to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

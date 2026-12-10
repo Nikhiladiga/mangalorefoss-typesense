@@ -1,0 +1,11 @@
+packages:
+  - slides
+  - tutorial
+  - demo
+
+overrides:
+  markdown-it: "^14.1.0"
+
+allowBuilds:
+  esbuild: true
+  playwright-chromium: true

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movie Search</title>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Movie Search</h1>
+      <div id="searchbox"></div>
+      <div class="toolbar">
+        <div id="stats"></div>
+        <div id="sort"></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="filters">
+        <div id="clear"></div>
+        <h2>Genre</h2>
+        <div id="genres"></div>
+        <h2>Year</h2>
+        <div id="year"></div>
+        <h2>Cast</h2>
+        <div id="cast"></div>
+      </aside>
+
+      <section>
+        <div id="hits"></div>
+        <div id="pagination"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,5 +1,6 @@
 ---
 title: When a Search Box Becomes a Search Engine
+favicon: /favicon.png
 info: Building full-text search from PostgreSQL to Typesense · MangaloreFOSS technical workshop
 theme: none
 colorSchema: light
@@ -29,8 +30,8 @@ stars:
     <p class="lede mt-6">Building full-text search from PostgreSQL to Typesense</p>
   </div>
   <div class="stagger">
-    <div class="search float"><span class="icon" /><TypeLoop :words="['harry poter', 'hary poter', 'harry potter']" /></div>
-    <p class="mt-4 ml-2 text-[17px] leading-snug"><mark>Harry Potter</mark> and the Philosopher’s Stone</p>
+    <div class="search float"><span class="icon" /><TypeLoop :words="['dilwale dulhaniya', 'dilwale dulhania']" /></div>
+    <p class="mt-4 ml-2 text-[17px] leading-snug"><mark>Dilwale Dulhania</mark> Le Jayenge (1995)</p>
   </div>
 </div>
 
@@ -43,17 +44,17 @@ eyebrow: The starting point
 
 <div class="grid grid-cols-2 gap-10 items-center flex-1">
   <div class="stagger">
-    <div class="search lift"><span class="icon" /><span class="muted">Search books…</span><span class="caret" /></div>
-    <p class="mt-7 text-[24px] leading-snug font-semibold text-[var(--fg)]">“Users should be able to search our books.”</p>
+    <div class="search lift"><span class="icon" /><span class="muted">Search movies…</span><span class="caret" /></div>
+    <p class="mt-7 text-[24px] leading-snug font-semibold text-[var(--fg)]">“Users should be able to search our movies.”</p>
   </div>
   <div class="grid grid-cols-2 gap-3 stagger mono text-[13px]">
     <div class="field"><b>title</b><span>text</span></div>
-    <div class="field"><b>author</b><span>text</span></div>
-    <div class="field"><b>description</b><span>text</span></div>
-    <div class="field"><b>genre</b><span>text</span></div>
-    <div class="field"><b>price</b><span>numeric</span></div>
-    <div class="field"><b>rating</b><span>numeric</span></div>
-    <div class="field col-span-2"><b>published_year</b><span>integer</span></div>
+    <div class="field"><b>cast</b><span>text[]</span></div>
+    <div class="field"><b>directors</b><span>text[]</span></div>
+    <div class="field"><b>genres</b><span>text[]</span></div>
+    <div class="field"><b>year</b><span>integer</span></div>
+    <div class="field"><b>popularity</b><span>integer</span></div>
+    <div class="field col-span-2"><b>plot</b><span>text</span></div>
   </div>
 </div>
 
@@ -72,12 +73,12 @@ footRight: ILIKE + wildcard
 
 <div class="grid grid-cols-[1.5fr_1fr] gap-12 items-center flex-1">
 <div class="panel">
-<div class="panel-bar"><i /><i />BOOKS.SQL</div>
+<div class="panel-bar"><i /><i />MOVIES.SQL</div>
 
 ```sql
 SELECT *
-FROM books
-WHERE title ILIKE '%harry%';
+FROM movies
+WHERE title ILIKE '%sultan%';
 ```
 
 </div>
@@ -99,8 +100,8 @@ eyebrow: Under the query
 <div class="grid grid-cols-[1.3fr_1fr] gap-10 items-center flex-1">
   <div class="panel">
     <div class="panel-bar"><i /><i />EXPLAIN ANALYZE</div>
-    <pre class="plain"><span class="accent">Seq Scan on books</span>
-  Filter: (title ~~* '%harry%')
+    <pre class="plain"><span class="accent">Seq Scan on movies</span>
+  Filter: (title ~~* '%sultan%')
   Rows Removed by Filter: …
   Planning Time: …
   Execution Time: …</pre>
@@ -148,8 +149,8 @@ footRight: How much search infrastructure do we want to build ourselves?
 ```sql
 CREATE EXTENSION pg_trgm;
 
-CREATE INDEX books_title_trgm
-  ON books
+CREATE INDEX movies_title_trgm
+  ON movies
   USING gin (title gin_trgm_ops);
 
 -- Bitmap Index Scan …
@@ -166,14 +167,14 @@ eyebrow: Product requirements
 
 <div class="grid grid-cols-4 gap-x-4 gap-y-4 mt-auto mb-auto stagger reqs">
   <div><b>01</b>Search title</div>
-  <div><b>02</b>Search author</div>
-  <div><b>03</b>Search description</div>
+  <div><b>02</b>Search cast</div>
+  <div><b>03</b>Search plot</div>
   <div><b>04</b>Handle typos</div>
-  <div><b>05</b>Rank title above description</div>
+  <div><b>05</b>Rank title above plot</div>
   <div><b>06</b>Autocomplete</div>
   <div><b>07</b>Highlight matching text</div>
   <div><b>08</b>Filter by genre</div>
-  <div><b>09</b>Filter by price</div>
+  <div><b>09</b>Filter by year</div>
   <div><b>10</b>Sort by popularity</div>
   <div><b>11</b>Facets</div>
   <div><b>12</b>Stay fast as data grows</div>
@@ -226,6 +227,13 @@ stars:
 <h1 class="hero">Typesense</h1>
 <p class="lede mt-3">An open-source search engine for fast, typo-tolerant search experiences.</p>
 
+<div class="grid grid-cols-[1fr_0.95fr_1fr_1.15fr] gap-4 mt-6 stagger origin">
+  <div><i>What</i><b>A search engine in C++</b><span>Open source (GPL-3.0). Keeps the index in RAM and ships as one binary.</span></div>
+  <div><i>When</i><b>2015</b><span>Nights-and-weekends side project. Open-sourced in 2018.</span></div>
+  <div><i>Who</i><b>Jason Bosco &amp;<br>Kishore Nallan</b><span>Friends since CS undergrad. Bootstrapped, no VC.</span></div>
+  <div><i>Why</i><b>Search felt needlessly hard</b><span>Too complex to run yourself, too pricey to rent. Most apps need neither.</span></div>
+</div>
+
 <div class="flow my-auto stagger">
   <span class="chip">Application</span>
   <span class="link" style="--n:0" />
@@ -236,11 +244,18 @@ stars:
   <span class="chip solid">Ranked results</span>
 </div>
 
+<style>
+.origin > div { display: grid; align-content: start; gap: 6px; padding: 14px 16px; border-radius: 10px; background: var(--paper); border: 2.5px solid var(--hard); box-shadow: var(--shadow-sm); color: var(--hard); }
+.origin i { justify-self: start; padding: 4px 6px 3px; border-radius: 4px; background: var(--pink); border: 1.5px solid var(--hard); font: normal 600 11px/1 var(--mono); color: var(--paper); text-transform: uppercase; letter-spacing: 0.08em; }
+.origin b { font-size: 19px; line-height: 1.15; }
+.origin span { font-size: 13px; line-height: 1.35; opacity: 0.8; }
+</style>
+
 ---
 eyebrow: Search engine mindset
 ---
 
-# Don’t scan every book. Build an index.
+# Don’t scan every movie. Build an index.
 
 <div class="grid grid-cols-[1fr_2fr] gap-12 items-center flex-1">
   <div class="stagger">
@@ -252,10 +267,11 @@ eyebrow: Search engine mindset
     </div>
   </div>
   <div class="index stagger">
-    <div><b>harry</b><span class="link" style="--n:0" /><code>[book 14, book 29]</code></div>
-    <div><b>potter</b><span class="link" style="--n:1" /><code>[book 14, book 41]</code></div>
-    <div><b>magic</b><span class="link" style="--n:2" /><code>[book 14, book 78]</code></div>
-    <div class="muted"><b>terms</b><span class="link" style="--n:3" /><code>documents</code></div>
+    <div><b>wrestler</b><span class="link" style="--n:0" /><code>[Dangal, Sultan, Mary Kom, …]</code></div>
+    <div><b>alien</b><span class="link" style="--n:1" /><code>[PK, Koi... Mil Gaya, …]</code></div>
+    <div><b>pianist</b><span class="link" style="--n:2" /><code>[Andhadhun, Ta Ra Rum Pum]</code></div>
+    <div><b>cricket</b><span class="link" style="--n:3" /><code>[Lagaan, Chennai Express, …]</code></div>
+    <div class="muted"><b>terms</b><span class="link" style="--n:4" /><code>documents</code></div>
   </div>
 </div>
 
@@ -270,8 +286,8 @@ eyebrow: Search engine mindset
 ---
 tone: pink
 eyebrow: Live workshop
-footLeft: Keep this terminal open.
-footRight: Workshop half · 25–30 min
+footLeft: 'Follow along: mangalorefoss-typesense.netlify.app/tutorial'
+footRight: Workshop half · 25-30 min
 stars:
   - { shape: sparkle, x: 812, y: 44, size: 76 }
   - { shape: star, x: 720, y: 128, size: 36, spin: 30, reverse: true }
@@ -305,17 +321,7 @@ footRight: Restrict CORS origins in production.
 <div class="grid grid-cols-[1.7fr_1fr] gap-10 items-center flex-1">
 <div class="panel">
 <div class="panel-bar"><i /><i />TERMINAL</div>
-
-```bash
-docker run -d \
-  --name typesense \
-  -p 8108:8108 \
-  typesense/typesense:30.2 \
-  --data-dir /data \
-  --api-key=xyz \
-  --enable-cors
-```
-
+<pre class="plain cmd"><span class="accent">docker</span> <span>run -d</span> <span>--name typesense</span> <span>-p 8108:8108</span> <span>-v typesense-data:/data</span> <span>typesense/typesense:30.2</span> <span>--data-dir /data</span> <span>--api-key=xyz</span> <span>--enable-cors</span></pre>
 </div>
   <div class="status float"><span class="live-dot" /><div><b>running</b><span>localhost:8108</span></div></div>
 </div>
@@ -324,35 +330,46 @@ docker run -d \
 .status { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 12px; border: 2.5px solid var(--hard); box-shadow: var(--shadow); background: var(--blue-deep); color: var(--lime); font-family: var(--mono); }
 .status b { display: block; font-size: 16px; }
 .status span { font-size: 13px; color: var(--paper); }
+/* One command on one line, as in the tutorial, so it pastes into any terminal. It wraps only between arguments. */
+.panel pre.cmd { white-space: normal; padding-left: calc(18px + 2ch); text-indent: -2ch; font-size: 15px; }
+.cmd span { white-space: nowrap; }
 </style>
 
 ---
 eyebrow: 2 · Collection
-footLeft: 'facet: true makes genre available for filtering.'
-footRight: Keep the first schema small.
+footLeft: 'facet: true makes genres, year and cast available for filtering.'
+footRight: 'embedding: we will come back to it.'
 ---
 
-# Tell Typesense what a book looks like
+# Tell Typesense what a movie looks like
 
-<div class="panel mt-6">
-<div class="panel-bar"><i /><i />BOOKS.SCHEMA.JSON</div>
+<div class="panel mt-2">
+<div class="panel-bar"><i /><i />SCHEMA.JSON<span class="cmd">$ node create-collection.mjs</span></div>
 
 ```json
 {
-  "name": "books",
+  "name": "movies",
   "fields": [
-    { "name": "title",          "type": "string" },
-    { "name": "author",         "type": "string" },
-    { "name": "description",    "type": "string" },
-    { "name": "genre",          "type": "string", "facet": true },
-    { "name": "price",          "type": "float" },
-    { "name": "rating",         "type": "float" },
-    { "name": "published_year", "type": "int32" }
+    { "name": "title",      "type": "string" },
+    { "name": "year",       "type": "int32",    "facet": true },
+    { "name": "genres",     "type": "string[]", "facet": true },
+    { "name": "directors",  "type": "string[]", "facet": true },
+    { "name": "cast",       "type": "string[]", "facet": true },
+    { "name": "plot",       "type": "string" },
+    { "name": "popularity", "type": "int32" },
+    { "name": "embedding",  "type": "float[]",
+      "embed": { "from": ["title", "cast", "plot"],
+                 "model_config": { "model_name": "ts/gte-small" } } }
   ]
 }
 ```
 
 </div>
+
+<style>
+.panel :deep(.slidev-code) { line-height: 1.5 !important; }
+.cmd { margin: -4px 0 -4px auto; padding: 3px 8px; border-radius: 4px; background: var(--hard); color: var(--lime); font: 600 11px/1 var(--mono); letter-spacing: 0.02em; }
+</style>
 
 ---
 eyebrow: 3 · Documents
@@ -363,32 +380,39 @@ footRight: Client libraries can come later.
 # Give Typesense some data
 
 <div class="flow mt-5 stagger">
-  <span class="chip">books.jsonl</span>
+  <span class="chip">movies.jsonl</span>
   <span class="link" style="--n:0" />
-  <span class="chip hot">curl</span>
+  <span class="chip hot">import.mjs</span>
   <span class="link" style="--n:1" />
-  <span class="chip solid">books collection</span>
+  <span class="chip solid">movies collection</span>
 </div>
 
 <div class="panel mt-6">
-<div class="panel-bar"><i /><i />DOWNLOAD + IMPORT</div>
+<div class="panel-bar"><i /><i />TERMINAL</div>
 
 ```bash
-# Download the official sample dataset
-curl -O https://dl.typesense.org/datasets/books.jsonl.gz
-gunzip books.jsonl.gz
-
-# Import the books into Typesense
-curl -H "X-TYPESENSE-API-KEY: xyz" \
-  -X POST --data-binary @books.jsonl \
-  "http://localhost:8108/collections/books/documents/import?action=upsert"
+# Downloads movies.jsonl from mangalorefoss-typesense.netlify.app,
+# then sends it to Typesense, 500 movies per request:
+# POST /collections/movies/documents/import?action=upsert
+node import.mjs
 ```
 
 </div>
 
+<div class="flex items-center gap-8 mt-5">
+  <div class="done"><b>✓</b>Done: 4585 movies imported, 0 failed.</div>
+  <p class="mono text-[13px]">4,585 films · 1950-2026 · plots median 276 words</p>
+</div>
+
+<style>
+.done { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 10px; border: 2.5px solid var(--hard); box-shadow: var(--shadow-sm); background: var(--blue-deep); color: var(--lime); font: 600 14px/1 var(--mono); }
+.done b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--hard); background: #4dff9a; color: var(--hard); font-size: 12px; }
+</style>
+
 ---
 tone: lime
 eyebrow: 4 · Frontend
+footLeft: 'Every file, step by step: mangalorefoss-typesense.netlify.app/tutorial'
 ---
 
 # Build the search app
@@ -401,10 +425,11 @@ eyebrow: 4 · Frontend
   </div>
   <div class="panel float">
     <div class="panel-bar"><i /><i />FILES</div>
-    <pre class="plain">books-search/
+    <pre class="plain">movies-search/
 ├─ index.html
 ├─ src/
-│  └─ main.js
+│  ├─ main.js
+│  └─ style.css
 └─ package.json</pre>
   </div>
 </div>
@@ -416,16 +441,18 @@ eyebrow: 4 · Frontend
 
 ---
 eyebrow: The first result page
+footLeft: One word hits title, cast and director fields.
+footRight: Weights decide the order.
 ---
 
 # Our first search
 
 <div class="app mt-6">
-  <div class="flex items-center gap-4"><div class="search flex-1"><span class="icon" /><TypeLoop :words="['harry potter']" :hold="4000" /></div><b class="mono text-[13px]">3 RESULTS</b></div>
+  <div class="flex items-center gap-4"><div class="search flex-1"><span class="icon" /><TypeLoop :words="['sultan']" :hold="4000" /></div><b class="mono text-[13px]">46 RESULTS · 4 MS</b></div>
   <div class="grid grid-cols-3 gap-4 mt-5 stagger">
-    <div class="book"><div class="cover">Philosopher’s Stone</div><p><mark>Harry Potter</mark> and the Philosopher’s Stone</p><span>J. K. Rowling · Fantasy</span></div>
-    <div class="book"><div class="cover">Chamber of Secrets</div><p><mark>Harry Potter</mark> and the Chamber of Secrets</p><span>J. K. Rowling · Fantasy</span></div>
-    <div class="book"><div class="cover">Prisoner of Azkaban</div><p><mark>Harry Potter</mark> and the Prisoner of Azkaban</p><span>J. K. Rowling · Fantasy</span></div>
+    <div class="book"><div class="cover">Sultan</div><p><mark>Sultan</mark> (2016) <em>title + plot</em></p><span>Ali Abbas Zafar · Action, Drama</span></div>
+    <div class="book"><div class="cover">Dastak</div><p>Dastak (1970) <em>cast: Rehana <mark>Sultan</mark></em></p><span>Rajinder Singh Bedi</span></div>
+    <div class="book"><div class="cover">Ganga Ki Saugandh</div><p>Ganga Ki Saugandh (1978) <em>director: <mark>Sultan</mark> Ahmed</em></p><span>Sultan Ahmed · Crime</span></div>
   </div>
 </div>
 
@@ -436,6 +463,7 @@ eyebrow: The first result page
 .book .cover { display: grid; place-items: center; height: 74px; border-radius: 6px; border: 2px solid var(--hard); background: var(--blue); color: var(--lime); font-weight: 700; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; }
 .book p { margin-top: 10px; font-weight: 700; font-size: 14px; line-height: 1.35; }
 .book span { display: block; margin-top: 6px; font-size: 11px; opacity: 0.75; }
+.book em { display: block; font-weight: 400; font-size: 12px; }
 </style>
 
 ---
@@ -448,7 +476,7 @@ footRight: Try it live.
 # What if the user can’t spell?
 
 <div class="my-auto">
-  <TypoRibbon :pairs="[['hary poter', 'Harry Potter'], ['the hobit', 'The Hobbit'], ['lord of teh rings', 'Lord of the Rings'], ['pride and prejudise', 'Pride and Prejudice']]" />
+  <TypoRibbon :pairs="[['dilwale dulhaniya', 'Dilwale Dulhania'], ['sholey', 'Sholay'], ['bajrangi bhaijan', 'Bajrangi Bhaijaan'], ['taare zamin par', 'Taare Zameen Par']]" />
 </div>
 
 ---
@@ -460,18 +488,20 @@ eyebrow: Ranking
 
 <div class="grid grid-cols-2 gap-12 items-center flex-1">
   <div class="stagger">
-    <p class="lede">A title match should usually matter more than the same word buried in a description.</p>
+    <p class="lede">A title match should usually matter more than the same word buried in a plot.</p>
     <div class="panel mt-6">
       <div class="panel-bar"><i /><i />QUERY_BY_WEIGHTS</div>
       <pre class="plain">title:4,
-author:2,
-description:1</pre>
+cast:2,
+directors:2,
+plot:1</pre>
     </div>
   </div>
   <div class="weights stagger">
     <div><b>TITLE</b><span class="grow-x" style="width:100%" /><i>4</i></div>
-    <div><b>AUTHOR</b><span class="grow-x" style="width:50%" /><i>2</i></div>
-    <div><b>DESCRIPTION</b><span class="grow-x" style="width:25%" /><i>1</i></div>
+    <div><b>CAST</b><span class="grow-x" style="width:50%" /><i>2</i></div>
+    <div><b>DIRECTORS</b><span class="grow-x" style="width:50%" /><i>2</i></div>
+    <div><b>PLOT</b><span class="grow-x" style="width:25%" /><i>1</i></div>
   </div>
 </div>
 
@@ -494,23 +524,22 @@ eyebrow: The user experience
     <div class="h-[10px] w-full bg-[var(--pink)] rounded border-2 border-[var(--hard)]" />
     <p class="mono text-[12px] font-semibold tracking-widest mt-4">BEFORE</p>
     <pre class="mono text-[17px] leading-[1.6] mt-2">SELECT *
-FROM books
+FROM movies
 WHERE title
-ILIKE '%harry%';</pre>
+ILIKE '%sultan%';</pre>
   </div>
   <div class="ux">
-    <div class="flex items-center gap-4"><div class="search flex-1"><span class="icon" /><TypeLoop :words="['hary poter', 'harry potter', 'hary poter']" /></div><b class="mono text-[12px]">INSTANT RESULTS</b></div>
-    <div class="grid grid-cols-[130px_1fr] gap-5 mt-4">
+    <div class="flex items-center gap-4"><div class="search flex-1"><span class="icon" /><TypeLoop :words="['sultan']" /></div><b class="mono text-[12px]">46 RESULTS · 4 MS</b></div>
+    <div class="grid grid-cols-[150px_1fr] gap-5 mt-4">
       <div class="facets">
-        <b>GENRE</b><span>☐ Fantasy 42</span><span>☐ Fiction 18</span><span>☐ Young adult 11</span>
-        <b>PRICE</b><span>₹0 — ₹1,500</span>
-        <b>SORT</b><span>Relevance</span>
+        <b>GENRE</b><span>☐ Drama 17</span><span>☐ Action 9</span><span>☐ Crime 3</span>
+        <b>YEAR</b><span>☐ 1999 4</span><span>☐ 1973 4</span><span>☐ 2012 3</span>
+        <b>ACTOR</b><span>☐ Amrish Puri 4</span><span>☐ Rehana Sultan 4</span><span>☐ Amitabh Bachchan 4</span>
       </div>
       <div class="grid grid-cols-2 gap-x-5 gap-y-3 stagger hits">
-        <div><p><mark>Harry Potter</mark> and the Philosopher’s Stone</p><span>J. K. Rowling · Fantasy · ★ 4.5</span></div>
-        <div><p><mark>Harry Potter</mark> and the Chamber of Secrets</p><span>J. K. Rowling · Fantasy · ★ 4.4</span></div>
-        <div><p><mark>Harry Potter</mark> and the Prisoner of Azkaban</p><span>J. K. Rowling · Fantasy · ★ 4.6</span></div>
-        <div><p>Potter-inspired reading list</p><span>Collections · 12 titles</span></div>
+        <div><p><mark>Sultan</mark> (2016)</p><span>Ali Abbas Zafar · Action, Drama</span></div>
+        <div><p>Dastak (1970)</p><span>Cast: Rehana <mark>Sultan</mark></span></div>
+        <div><p>Ganga Ki Saugandh (1978)</p><span>Director: <mark>Sultan</mark> Ahmed · Crime</span></div>
       </div>
     </div>
   </div>
@@ -524,6 +553,38 @@ ILIKE '%harry%';</pre>
 .hits > div { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .hits p { font-weight: 700; font-size: 13.5px; line-height: 1.4; color: var(--blue); }
 .hits span { display: block; margin-top: 6px; font-size: 11px; }
+</style>
+
+---
+tone: pink
+eyebrow: Hold that thought
+footLeft: Keyword search matches words, not meaning.
+footRight: We will come back to this one.
+---
+
+# Remember this one
+
+<div class="grid grid-cols-[1.7fr_1fr] gap-10 items-center flex-1">
+  <div class="weak">
+    <div class="search"><span class="icon" /><TypeLoop :words="['movie where salman khan is a wrestler']" :hold="5000" /></div>
+    <div class="stagger mt-4">
+      <div><p>Jaan-E-Mann</p><span>cast: <mark>Salman Khan</mark></span></div>
+      <div><p>Baaghi</p><span>cast: <mark>Salman Khan</mark></span></div>
+      <div><p>Ishkq in Paris</p><span>cast: <mark>Salman Khan</mark></span></div>
+    </div>
+  </div>
+  <div class="stagger">
+    <p class="lede">Every hit has Salman Khan. None of them is the wrestling film.</p>
+    <p class="mt-6 text-[30px] font-bold leading-tight text-[var(--paper)]">We will come back to this.</p>
+  </div>
+</div>
+
+<style>
+.weak { padding: 16px; border-radius: 14px; border: 2.5px solid var(--hard); background: var(--paper); box-shadow: var(--shadow); color: var(--blue); }
+.weak .search { font-size: 15px; padding: 10px 14px; }
+.weak .stagger > div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.weak p { font-weight: 700; font-size: 14px; }
+.weak span { display: block; margin-top: 4px; font-size: 11px; }
 </style>
 
 ---
@@ -615,6 +676,41 @@ footRight: Official repository · actively maintained
 </style>
 
 ---
+tone: lime
+eyebrow: Back to that query
+footLeft: Live demo · switch to the app.
+footRight: gte-small runs inside Typesense. Nothing else to install.
+stars:
+  - { shape: sparkle, x: 846, y: 40, size: 58 }
+---
+
+<h1 class="hero">Describe the scene. <span class="block">Get the movie.</span></h1>
+
+<div class="grid grid-cols-[2.2fr_1fr] gap-10 items-center flex-1">
+  <div class="stagger">
+    <div class="search"><span class="icon" /><TypeLoop :words="['movie where salman khan is a wrestler']" :hold="5000" /></div>
+    <div class="flow mt-6">
+      <span class="chip whitespace-nowrap">gte-small</span>
+      <span class="link" style="--n:0" />
+      <span class="chip hot whitespace-nowrap">auto-embedding</span>
+      <span class="link" style="--n:1" />
+      <span class="chip solid whitespace-nowrap">hybrid search</span>
+    </div>
+    <p class="mono text-[12px] mt-5">4,585 films · vectors pre-computed, imported in 2 s · searches in ~10 ms</p>
+  </div>
+  <figure class="qr float">
+    <img src="/qr/tutorial-bonus.svg" alt="QR code: the tutorial's bonus part, search by meaning" />
+    <figcaption>Build it: tutorial bonus</figcaption>
+  </figure>
+</div>
+
+<style>
+.qr { justify-self: center; display: grid; justify-items: center; gap: 10px; margin: 0; }
+.qr img { width: 160px; height: 160px; padding: 12px; border-radius: 12px; border: 2.5px solid var(--hard); box-shadow: var(--shadow); background: #fff; }
+.qr figcaption { font: 12px/1.2 var(--mono); color: var(--blue); }
+</style>
+
+---
 eyebrow: Beyond today
 footLeft: Pick one next step. Keep the mental model.
 footRight: No deep dive today.
@@ -649,12 +745,15 @@ stars:
 
 # Build something with search
 
-<div class="grid grid-cols-4 gap-6 my-auto stagger moves">
+<div class="grid grid-cols-5 gap-5 my-auto stagger moves">
+  <figure style="--d:-4.8s"><b>Build</b><img src="/qr/tutorial.svg" alt="QR code: the workshop tutorial" /><figcaption>workshop tutorial</figcaption></figure>
   <figure style="--d:0s"><b>Learn</b><img src="/qr/docs.png" alt="QR code: typesense.org/docs" /><figcaption>typesense.org/docs</figcaption></figure>
   <figure style="--d:-1.2s"><b>Scaffold</b><img src="/qr/create-typesense-app.png" alt="QR code: create-typesense-app" /><figcaption>create-typesense-app</figcaption></figure>
-  <figure style="--d:-2.4s"><b>Explore</b><img src="/qr/code-samples-2.png" alt="QR code: typesense/code-samples" /><figcaption>typesense/code-samples</figcaption></figure>
+  <figure style="--d:-2.4s"><b>Explore</b><img src="/qr/code-samples-2.png" alt="QR code: typesense/code-samples" /><figcaption>typesense/<br>code-samples</figcaption></figure>
   <figure style="--d:-3.6s"><b>Contribute</b><img src="/qr/contributing.png" alt="QR code: CONTRIBUTING.md" /><figcaption>CONTRIBUTING.md</figcaption></figure>
 </div>
+
+<p class="mono text-[11px] mb-2">Movie data: Wikidata (CC0) · Plot text: Wikipedia contributors, CC BY-SA 4.0</p>
 
 <style>
 .moves figure { display: grid; justify-items: center; gap: 10px; margin: 0; padding: 16px 12px; border: 2.5px solid var(--hard); border-top-width: 8px; border-top-color: var(--pink); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); animation: rise 0.6s var(--pop) both, bob 5s ease-in-out infinite alternate; }
@@ -662,7 +761,8 @@ stars:
 .moves figure:nth-child(2) { animation-delay: 0.4s, var(--d); }
 .moves figure:nth-child(3) { animation-delay: 0.5s, var(--d); }
 .moves figure:nth-child(4) { animation-delay: 0.6s, var(--d); }
+.moves figure:nth-child(5) { animation-delay: 0.7s, var(--d); }
 .moves b { font-size: 18px; color: var(--blue); }
 .moves img { width: 120px; height: 120px; padding: 8px; border-radius: 8px; border: 2px solid var(--hard); background: #fff; }
-.moves figcaption { font: 11px/1.2 var(--mono); color: var(--blue); text-align: center; }
+.moves figcaption { font: 10px/1.3 var(--mono); color: var(--blue); text-align: center; white-space: nowrap; }
 </style>
